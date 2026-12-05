@@ -1,0 +1,19 @@
+# Java bytecode and build output
+*.class
+**/target/
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# Local environment and database credentials
+.env
+.env.*
+!.env.example
+**/db.properties
+
+# Logs and operating system files
+*.log
+.DS_Store
+Thumbs.db
