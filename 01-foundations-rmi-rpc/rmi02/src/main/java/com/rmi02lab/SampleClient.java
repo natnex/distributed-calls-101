@@ -13,7 +13,8 @@ public class SampleClient {
                 System.out.println("1. Add numbers");
                 System.out.println("2. Say hello");
                 System.out.println("3. Insert student");
-                System.out.println("4. Exit");
+                System.out.println("4. Delete student");
+                System.out.println("5. Exit");
                 System.out.print("Choose: ");
 
                 String ch = scanner.nextLine();
@@ -45,7 +46,17 @@ public class SampleClient {
                         }
                         break;
                     case "4":
-                        return;        
+                        System.out.println("f or l Name to be deleted?");
+                        String dName = scanner.nextLine();
+                        String dRowr = stud.delete(dName);
+                        if(dRowr.equals("True")){
+                            System.out.println("deleted");
+                        }else{
+                            System.out.println("failed to delete");
+                        }
+                        break;
+                    case "5":
+                        return;           
                     default:
                         System.err.println("invalid input..!");
                 }

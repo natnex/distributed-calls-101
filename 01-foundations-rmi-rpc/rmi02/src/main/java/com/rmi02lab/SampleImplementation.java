@@ -7,7 +7,7 @@ public class SampleImplementation extends UnicastRemoteObject implements SampleI
     public SampleImplementation() throws RemoteException{
         super();
     }
-
+    
     @Override
     public int add(int a, int b) throws RemoteException{
         System.out.println("Server received: " + a + "+" + b);
@@ -23,14 +23,10 @@ public class SampleImplementation extends UnicastRemoteObject implements SampleI
 
     @Override 
     public String insert(String firstName, String lastName) throws RemoteException {
-        String url,username,password;
         String sql;
-        url = "jdbc:mysql://localhost:3306/distributed";
-        username = "root";
-        password = "";
         sql = "INSERT INTO student" + "(firstName,secondName) VALUES (?,?)";
         try{
-            Connection conn = DriverManager.getConnection(url, username, password);
+            Connection conn = Db.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setString(1, firstName);
             stmt.setString(2, lastName);
@@ -43,5 +39,22 @@ public class SampleImplementation extends UnicastRemoteObject implements SampleI
             e.printStackTrace();
         }
         return "";
+    }
+
+    @Override 
+    public String delete(String name) throws RemoteException {
+        String sql = "Delete From student where firstName = ? or secondName = ?";
+        try(Connection conn = Db.getConnection();
+            PreparedStatement pStatement = conn.prepareStatement(sql)){
+            pStatement.setString(1, name);
+            pStatement.setString(2, name);
+            int result = pStatement.executeUpdate();
+            pStatement.close();
+            conn.close();
+            return result>=1 ? "True" : "False";
+        }catch(Exception e){
+            e.printStackTrace();
+            return "False";
+        }
     }
 }
